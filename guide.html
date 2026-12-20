@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0e1a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>From ISO to IPA · AC III phone guide</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f6f6ff;--soft:#b7bdd4;--line:#ffffff20;--mint:#71f2cd}
+body{margin:0;background:radial-gradient(ellipse 580px 440px at 66% 0,#242249,transparent),#0b0e1a;color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:780px;margin:auto;padding:24px clamp(16px,5vw,42px) 46px}
+header,.row,summary,.track,.tabs{display:flex;align-items:center;gap:12px}
+header,.row{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:18px}
+.brand,.eyebrow,.num,.note,small{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.09em}
+.brand,.eyebrow{text-transform:uppercase}
+.brand{display:flex;gap:9px;align-items:center}
+.brand:before{content:"";height:18px;width:18px;border-radius:50%;background:radial-gradient(circle,#111427 17%,transparent 21%),conic-gradient(#54e2ce,#9188ff,#ffd5e4,#54e2ce)}
+h1,h2,p{margin:0}
+.hero{display:grid;grid-template-columns:1fr 34%;align-items:center;margin:30px 0 22px}
+.eyebrow{color:var(--mint);font-size:11px}
+h1{font-size:clamp(40px,8.3vw,76px);letter-spacing:-.05em;line-height:1.01;margin:12px 0 16px}
+h1 em{font-style:normal;color:#bab0ff}
+.hero p{font-size:17px;max-width:390px}
+p,li,footer{color:var(--soft)}
+svg{width:100%;overflow:visible}
+a{color:var(--tone,var(--mint));text-underline-offset:3px}
+button,input,textarea{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button,.action{font-weight:650;border:0;border-radius:13px;padding:13px 15px;text-align:center}
+.action{display:block;color:#0d1323;background:var(--tone);text-decoration:none;margin-top:15px;width:100%}
+button:active,.action:active{transform:scale(.985)}
+.tabs{padding:5px;gap:3px;border-radius:16px;background:#050814;border:1px solid var(--line);margin:12px 0}
+.tabs button{flex:1;background:transparent;color:var(--soft);font-size:15px}
+.tabs [aria-pressed=true]{background:#302f50;color:#fff;box-shadow:inset 0 0 0 1px #ada6ff55}
+#intro{font-size:15px;min-height:48px}
+.row{margin:23px 0 9px;color:var(--soft)}
+.reset{color:#b7bdd4;text-decoration:underline;background:transparent;font-size:14px;padding:7px 2px}
+.track{gap:5px;margin-bottom:20px}
+.track button{flex:1;padding:9px 0;min-width:0;font-size:13px;border-radius:9px;background:color-mix(in srgb,var(--tone) 11%,transparent);color:var(--tone);border-bottom:3px solid var(--tone)}
+.track{gap:4px}
+.track .done{background:var(--tone);color:#101527}
+details{border:1px solid var(--line);background:#131829;border-radius:20px;margin:11px 0;overflow:hidden}
+details[open]{background:linear-gradient(120deg,color-mix(in srgb,var(--tone) 9%,#121629),#121629 68%);border-color:color-mix(in srgb,var(--tone) 48%,#17192d)}
+summary{list-style:none;padding:18px;line-height:1.25;font-weight:680;font-size:18px;letter-spacing:-.025em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-weight:400;font-size:22px;color:var(--tone);margin-left:auto}
+[open] summary:after{content:"−"}
+.num{border-radius:12px;color:var(--tone);background:color-mix(in srgb,var(--tone) 12%,transparent);padding:11px;min-width:42px;text-align:center;font-size:14px}
+.body{padding:0 20px 18px}
+.body p+p,.body p+label{margin-top:12px}
+strong{color:var(--ink)}
+code{color:var(--tone);font: .94em ui-monospace,monospace;overflow-wrap:anywhere}
+label{display:block;margin:17px 0 8px;font-weight:650}
+input,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff36;background:#0b0f1e}
+textarea{font-size:16px;line-height:1.45;resize:vertical;display:block}
+.copy,.finish{background:transparent;color:var(--tone);width:100%;border:1px solid var(--line);margin-top:10px}
+.finish{color:var(--ink);border:0;background:#ffffff0b;margin-top:18px}
+small{display:block;color:var(--soft);letter-spacing:0;font-family:inherit;font-weight:400;font-size:14px;margin-top:8px}
+footer{font-size:14px;margin:25px 4px}
+footer a{display:inline-block;margin:12px 12px 0 0}
+[hidden],.manual .ai{display:none!important}
+:focus-visible{outline:3px solid white;outline-offset:2px}
+@media(max-width:540px){
+.hero{grid-template-columns:64% 36%;margin:26px 0 18px}
+.hero p{grid-column:1/-1;margin-top:2px;font-size:16px}
+.hero svg{grid-column:2;grid-row:1!important;align-self:center}
+.hero .eyebrow{font-size:10px;letter-spacing:.045em}
+h1{font-size:clamp(38px,11vw,56px)}
+summary{font-size:17px;padding:15px;gap:10px}
+.body{padding:0 15px 16px}
+.tabs button{padding:12px 5px}
+}
+</style>
+<main>
+<header><span class="brand">AC III / iOS</span><a href="https://ibuhs.github.io/xex-extractor/">Disc extractor ↗</a></header>
+<div class="hero">
+<div><div class="eyebrow">Phone guide · Xbox 360</div>
+<h1>From ISO<br>to <em>unsigned<br>IPA.</em></h1></div>
+<svg viewBox="0 0 220 235" aria-hidden="true" style="grid-column:2;grid-row:1/3">
+<defs>
+<linearGradient id="a" x2=".8" y2="1"><stop stop-color="#e9f5ff"/><stop offset=".4" stop-color="#95a4ff"/><stop offset="1" stop-color="#6955f8"/></linearGradient>
+<linearGradient id="b" x2=".9" y2=".5"><stop stop-color="#43c6ce"/><stop offset="1" stop-color="#865aff"/></linearGradient>
+<filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="15"/></filter>
+<path id="tile" d="M23 110Q4 100 23 90L94 51Q110 42 126 51L197 90Q216 100 197 110L126 149Q110 158 94 149Z"/>
+</defs>
+<ellipse cx="114" cy="150" rx="78" ry="47" fill="#6050fa" opacity=".5" filter="url(#glow)"/>
+<use href="#tile" y="65" fill="#133343" stroke="#60e8d3" stroke-width="2"/>
+<use href="#tile" y="46" fill="url(#b)" opacity=".55" stroke="#b8fbff"/>
+<use href="#tile" y="25" fill="#403c8b" stroke="#ad9eff" stroke-width="2"/>
+<use href="#tile" y="5" fill="#5e51cd"/>
+<use href="#tile" fill="url(#a)" stroke="#eeeaff" stroke-width="2"/>
+<ellipse cx="110" cy="100" rx="51" ry="28" fill="#252450" stroke="white" stroke-opacity=".65"/>
+<path d="M110 69v39m-16-15 16 16 16-16" stroke="#f9fcff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M45 34v22m-11-11h22m116 117v20m-10-10h20" stroke="#8effdf" stroke-width="3" stroke-linecap="round"/>
+<circle cx="170" cy="39" r="4" fill="#c6baff"/>
+</svg>
+<p>Use your own Assassin’s Creed III Disc 1. GitHub runs the Mac build. You save the IPA to Files.</p>
+</div>
+<div class="tabs" aria-label="Choose your route" role="group">
+<button id="agent" aria-pressed="true">With AI help</button><button id="manual" aria-pressed="false">GitHub only</button>
+</div>
+<p id="intro">Copy prompts for Codex or Claude Code. You’ll select the file on your phone and save the finished download.</p>
+<div class="row"><span id="counter" class="note" role="status">0 of 5 complete</span><button class="reset" id="reset">Reset checklist</button></div>
+<div class="track" role="group" aria-label="Jump to step"></div>
+<details open style="--tone:#bfaaff">
+<summary><span class="num">01</span>Make a private copy</summary>
+<div class="body">
+<div class="ai">
+<p>Sign into GitHub. Connect your account to <a href="https://chatgpt.com/codex">Codex</a> or the <a href="https://claude.ai/code">Code tab in Claude</a>. Authorize access to your new copy when prompted. The standard ChatGPT GitHub connection is read-only.</p>
+<label for="setup">Send this to your assistant</label>
+<textarea id="setup" readonly rows="5">Use https://github.com/ibuhs/ac3ios as a GitHub template. Create a new PRIVATE repository called ac3-build in my account, with main as the default branch. Don’t fork it or change the original. Verify it’s private, then send me its owner/name. If you lack permission, give me the phone steps instead.</textarea>
+<button class="copy" data-for="setup">Copy setup prompt</button>
+</div>
+<p style="margin-top:14px">To do it yourself, open the template, name your copy <code>ac3-build</code>, choose <strong>Private</strong> and tap <strong>Create repository</strong>.</p>
+<a class="action" href="https://github.com/ibuhs/ac3ios/generate" target="_blank" rel="noopener">Create private copy ↗</a>
+<label for="repo">Your copy on GitHub</label>
+<input id="repo" placeholder="username/ac3-build" autocapitalize="none" spellcheck="false" autocomplete="off">
+<small id="hint" role="status">Enter owner/name to personalize links and prompts. Check for the Private badge on GitHub. This guide can’t check visibility.</small>
+</div></details>
+<details style="--tone:#75ead1"><summary><span class="num">02</span>Extract the campaign file</summary>
+<div class="body">
+<p>Download the Disc 1 ISO to your phone. In the extractor, tap <strong>Choose ISO from Files</strong> and select the ISO. After verification, tap <strong>Share or Save to Files</strong> or <strong>Download XEX</strong>.</p>
+<a class="action" href="https://ibuhs.github.io/xex-extractor/" target="_blank" rel="noopener">Open disc extractor ↗</a>
+<p style="margin-top:12px">Keep the name <code>scimitar_final.xex</code> (13.5 MB). The ISO stays on your device. Disc 2 and the small launcher won’t work.</p>
+</div></details>
+<details style="--tone:#ffbf7e"><summary><span class="num">03</span>Create the private release</summary>
+<div class="body">
+<p>Confirm your copy shows <strong>Private</strong>. Anyone with access to it can download the attached file. Keep the XEX out of chat and the public template.</p>
+<div class="ai"><label for="release">Ask your assistant to prepare a draft</label>
+<textarea id="release" readonly rows="5"></textarea>
+<button class="copy" data-for="release">Copy release prompt</button>
+<p style="margin-top:12px">Open the draft link your assistant sends. If it can’t create a draft, follow the steps below.</p></div>
+<p style="margin-top:12px">In your copy, go to <strong>Releases → Create a new release</strong>. Choose the tag <code>game-input</code> on <code>main</code>. Attach <code>scimitar_final.xex</code> from Files, wait for the upload to finish and tap <strong>Publish release</strong>.</p>
+<a class="action direct" hidden id="newRelease" target="_blank" rel="noopener">Open your release editor ↗</a>
+</div></details>
+<details style="--tone:#81caff"><summary><span class="num">04</span>Run the Mac build</summary>
+<div class="body">
+<p>GitHub provides the Mac. Private macOS jobs use Actions minutes and may cost money. Check your <a href="https://github.com/settings/billing">billing settings</a> before starting.</p>
+<div class="ai"><label for="run">Ask for one build and a download link</label>
+<textarea id="run" readonly rows="5"></textarea>
+<button class="copy" data-for="run">Copy build prompt</button></div>
+<p style="margin-top:12px">If the assistant hasn’t started a run, open <strong>Actions → Build unsigned IPA → Run workflow</strong>. Choose <code>main</code>, leave <strong>Check the Mac toolchain only</strong> unchecked and tap <strong>Run workflow</strong> once.</p>
+<a class="action direct" hidden id="workflow" target="_blank" rel="noopener">Open your workflow ↗</a>
+</div></details>
+<details style="--tone:#ffa7cd"><summary><span class="num">05</span>Save the unsigned IPA</summary>
+<div class="body">
+<p>Open the run link in your phone browser while signed in to GitHub. Wait for the green check. Under <strong>Artifacts</strong>, tap <code>unsigned-ipa</code> within three days.</p>
+<p>In <strong>Files → Downloads</strong>, tap the ZIP once. Open the extracted folder and keep <code>ac3-unsigned.ipa</code> intact.</p>
+<p><strong>Signing is a separate step.</strong> You still need your own Disc 1 image to play. You can delete the private release after downloading if you don’t plan to rebuild.</p>
+<a class="action direct" hidden id="runs" target="_blank" rel="noopener">Find your build runs ↗</a>
+</div></details>
+<footer>Progress is a checklist you control. This page doesn’t sign in to GitHub, check your runs or need a token. Never paste passwords or tokens into a prompt.<br>
+<a href="https://github.com/ibuhs/ac3ios">Template</a>
+<a href="https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt">ChatGPT access</a>
+<a href="https://code.claude.com/docs/en/claude-code-on-the-web">Claude Code</a>
+<a href="https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts">Artifacts</a>
+</footer></main>
+<script src="guide.js"></script>
+</html>
