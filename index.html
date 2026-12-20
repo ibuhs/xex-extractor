@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#10171c">
+<title>AC III · Disc extractor</title>
+<style>
+*{box-sizing:border-box}
+body{background:#10171c;color:#f6f4e9;font:16px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:490px;margin:auto;padding:clamp(24px,7vh,72px) 22px}
+header{display:flex;align-items:center;gap:12px;font:600 12px ui-monospace,monospace;letter-spacing:2px;color:#9de7cc}
+h1{font-size:clamp(32px,8vw,42px);letter-spacing:-1.5px;line-height:1.12;margin:30px 0 14px}
+p,li{color:#bbc8ce;margin:10px 0}
+section{background:#1b262e;border:1px solid #354550;border-radius:20px;padding:20px;margin:24px 0}
+strong,h2{color:#f6f4e9}
+h2{font-size:18px;margin:0}
+small{color:#a9b9c0}
+button,a{display:block;text-decoration:none;text-align:center;border:0;width:100%;padding:15px 8px;background:#a9f4d4;color:#10211e;border-radius:12px;font:650 16px system-ui;cursor:pointer;margin-top:14px}
+button:disabled{opacity:.6}
+[hidden]{display:none!important}
+.secondary{color:#a9f4d4;background:transparent;border:1px solid #44645f}
+#status{font-size:15px;overflow-wrap:anywhere;margin:14px 0 0}
+#status.error{color:#ffb4a6}
+ol{padding-left:22px}
+li::marker{color:#9de7cc}
+code{font-size:14px;color:#b0ebd7}
+</style>
+<main>
+<header><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><circle cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="5"/><path d="M20 7a13 13 0 0 0-13 13m13 13a13 13 0 0 0 13-13"/></svg>XBOX 360 / DISC 01</header>
+<h1>Assassin’s Creed III</h1>
+<p>Extract the campaign executable from your own Disc 1 ISO. Your browser reads the file on this device. Nothing is uploaded.</p>
+<section>
+<h2>Single-player disc</h2>
+<small>Media ID 45F25A2A · Version 0.0.0.18</small>
+<input id="iso" type="file" hidden>
+<button id="choose">Choose ISO from Files</button>
+<p role="status" id="status">If the ISO is in cloud storage, download it to your phone first.</p>
+<div id="result" hidden>
+<button id="share">Share or Save to Files</button>
+<a id="save" download="scimitar_final.xex">Download XEX</a>
+</div>
+</section>
+<h2>Build your IPA on GitHub</h2>
+<ol>
+<li>Save <code>scimitar_final.xex</code> to Files. Keep its original name.</li>
+<li>In your <strong>private</strong> port repository, create a release tagged <code>game-input</code>. Attach the XEX and publish the release.</li>
+<li>Open <strong>Actions → Build unsigned IPA</strong>. Run the workflow with the checkbox off. Download <strong>unsigned-ipa</strong> from the finished run.</li>
+</ol>
+</main>
+<script src="extract.js"></script>
+<script src="ui.js"></script>
+</html>
